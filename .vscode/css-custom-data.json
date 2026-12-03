@@ -1,0 +1,13 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@tailwind",
+      "description": "Inserts Tailwind CSS base styles, components, or utilities during the PostCSS build."
+    },
+    {
+      "name": "@apply",
+      "description": "Expands Tailwind CSS utility classes into the current rule during the PostCSS build."
+    }
+  ]
+}
