@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+
 const slides = [
   { title: 'Small gifts.', accent: 'Big love.', copy: 'Thoughtful baby-care sets for first visits, baby showers, and everyday moments.', image: 'gifting-hero.webp', button: 'Explore gift sets', to: '/shop?category=Gift%20Sets', label: 'The gifting collection' },
   { title: 'Ready for', accent: 'every change.', copy: 'Find soft-fit diapers and wipes for home and on the go.', image: 'baby-diapers.jpg', label: 'Changing essentials', button: 'Shop diapers', to: '/shop?category=Diapers' },
