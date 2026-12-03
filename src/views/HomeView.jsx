@@ -1,3 +1,4 @@
+import { budgetLabel, budgetShopUrl } from '../data/pricing';
 import { ArrowRight, Bath, ChevronDown, Gift, Heart, PackageCheck, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/home/Hero';
@@ -77,9 +78,9 @@ export default function HomeView() {
         <div className="grid overflow-hidden rounded-[2rem] bg-[#e8e1f2] md:grid-cols-2">
           <div className="grid content-center justify-items-start gap-4 p-6 sm:p-10 lg:p-14">
             <p className="eyebrow"><Sparkles size={16} aria-hidden="true" /> Budget-friendly care</p>
-            <h2 className="text-4xl md:text-5xl">Little essentials under $10</h2>
+            <h2 className="text-4xl md:text-5xl">Little essentials {budgetLabel}</h2>
             <p className="max-w-sm leading-relaxed text-ink/80">Stock the changing basket or top up the diaper bag with wipes and other everyday extras.</p>
-            <Link to="/shop?price=under-10" className="btn">Shop under $10</Link>
+            <Link to={budgetShopUrl} className="btn">Shop {budgetLabel}</Link>
           </div>
           <div className="overflow-hidden">
             <img src="/images/baby-wipes.jpg" alt="Kind & Co. everyday baby wipes" className="parallax-photo aspect-[5/3] h-full w-full object-cover" loading="lazy" decoding="async" />

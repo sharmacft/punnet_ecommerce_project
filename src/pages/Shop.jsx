@@ -4,12 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { categories, products } from '../data/products';
 import ProductCard from '../components/product/ProductCard';
 
-const priceRanges = [
-  { value: 'under-10', label: 'Under $10', min: 0, max: 10 },
-  { value: '10-to-20', label: '$10 to under $20', min: 10, max: 20 },
-  { value: '20-to-30', label: '$20 to under $30', min: 20, max: 30 },
-  { value: '30-and-up', label: '$30 and up', min: 30, max: Infinity },
-];
+import { priceRanges } from '../data/pricing';
 
 const categoryFilterLabels = {
   Diapers: 'Diaper size',
@@ -220,7 +215,7 @@ export default function Shop() {
   const query = params.get('q') || '';
   const search = query.trim().toLowerCase();
   const prices = params.getAll('price');
-  const ranges = priceRanges.filter(range => prices.includes(range.value));
+  const ranges = priceRanges.filter(range => prices.includes(range.value) || prices.includes(range.legacyValue));
   const options = Object.hasOwn(categoryOptions, category) ? categoryOptions[category] : [];
   const requestedOptions = params.getAll('option');
   const selectedOptions = options.filter(option => requestedOptions.includes(option));
@@ -300,8 +295,3 @@ export default function Shop() {
     </>
   );
 }
-
-
-
-
-

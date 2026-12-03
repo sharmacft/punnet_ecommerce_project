@@ -1,3 +1,4 @@
+import { currency, legacyUsdToInr } from '../data/pricing';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const ShopContext = createContext();
@@ -20,9 +21,13 @@ function saveList(storageName, key, value) {
 }
 
 export function ShopProvider({ children }) {
-  const [cart, setCart] = useState(() => readList('localStorage', 'kind-cart'));
+  const [cart, setCart] = useState(() => readList('localStorage', 'kind-cart').map(item => (
+    item.currency === currency ? item : { ...item, currency, price: legacyUsdToInr(item.price) }
+  )));
   const [wishlist, setWishlist] = useState(() => readList('localStorage', 'kind-wishlist'));
-  const [orders, setOrders] = useState(() => readList('sessionStorage', 'kind-demo-orders'));
+  const [orders, setOrders] = useState(() => readList('sessionStorage', 'kind-demo-orders').map(order => (
+    order.currency === currency ? order : { ...order, currency, total: legacyUsdToInr(order.total) }
+  )));
   useEffect(() => saveList('localStorage', 'kind-cart', cart), [cart]);
   useEffect(() => saveList('localStorage', 'kind-wishlist', wishlist), [wishlist]);
   useEffect(() => saveList('sessionStorage', 'kind-demo-orders', orders), [orders]);
@@ -30,7 +35,7 @@ export function ShopProvider({ children }) {
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const add = (product, qty = 1) => setCart(items => items.some(item => item.id === product.id)
     ? items.map(item => item.id === product.id ? { ...item, qty: item.qty + qty } : item)
-    : [...items, { ...product, qty }]);
+    : [...items, { ...product, currency, qty }]);
   const update = (id, qty) => setCart(items => items
     .map(item => item.id === id ? { ...item, qty } : item).filter(item => item.qty > 0));
   const toggle = id => setWishlist(items => items.includes(id) ? items.filter(item => item !== id) : [...items, id]);
@@ -40,6 +45,7 @@ export function ShopProvider({ children }) {
       id: crypto.randomUUID(),
       date: new Date().toISOString(),
       total,
+      currency,
       items: cart.map(({ id, name, qty }) => ({ id, name, qty })),
     };
     setOrders(previous => [order, ...previous]);

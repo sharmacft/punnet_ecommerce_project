@@ -1,3 +1,4 @@
+import { budgetLabel, budgetShopUrl } from '../../data/pricing';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Heart, Menu, Search, ShoppingBag, Sprout, User, X } from 'lucide-react';
@@ -76,7 +77,7 @@ export default function Header() {
   return (
     <header ref={header} className="store-header" data-state={headerState} data-home={home}>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-full focus:bg-white focus:text-ink focus:px-4 focus:py-2">Skip to content</a>
-      <div className="store-announcement"><Link to="/shop?price=under-10" className="underline-offset-2 hover:underline">Essentials under $10</Link><span aria-hidden="true">·</span><span>Demo store · Shipping unavailable</span></div>
+      <div className="store-announcement"><Link to={budgetShopUrl} className="underline-offset-2 hover:underline">Essentials {budgetLabel}</Link><span aria-hidden="true">·</span><span>Demo store · Shipping unavailable</span></div>
       <div className="mx-auto flex min-h-[66px] max-w-[1536px] items-center justify-between gap-1 px-2 sm:gap-3 sm:px-7 lg:px-10">
         <button type="button" className="icon-button lg:hidden" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current.showModal()}><Menu size={21} /></button>
         <Wordmark className="header-wordmark" />
@@ -124,6 +125,3 @@ export default function Header() {
     </header>
   );
 }
-
-
-
